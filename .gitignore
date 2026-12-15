@@ -1,7 +1,16 @@
 _site
 .sass-cache
 .jekyll-metadata
+.jekyll-cache
+# GitHub Pages ignores Gemfile.lock entirely, and committing it causes
+# platform/version conflicts between machines. Let bundler regenerate it.
+Gemfile.lock
+.bundle
+vendor
 a.out
 .tags
 tmp
 emails.txt
+.DS_Store
+~*
+*/IGNORE/*

@@ -1,37 +1,57 @@
-# Web Template
-[Jekyll](https://jekyllrb.com) based template for GW CS.
+# GW CSCI 2441/2541 Databases (Spring 2027)
 
-## How to setup this template
+[Jekyll](https://jekyllrb.com) site for the GW Databases course, hosted on GitHub Pages at <https://gwu-cs-db-s27.github.io>.
 
-Setup the repository
- - Create an organization for your class
- - Create a blank repository in your organization (do not have it create a readme for you)
-   - If you plan to use github pages for hosting the site, you must name it `ORGNAME.github.io`. This guide assumes that, but 
-- Tell Github to import the contents of this repository (`https://github.com/twood02/webtemplate`) into your new one 
+## Publishing
 
-You now can try to preview your site at `https://orgname.github.io`, however, you may see that the site's formatting is mostly broken. To fix this we need to adjust some settings specific to your site.
+GitHub Pages builds this site automatically on every push to the default branch — there is no Actions workflow to maintain. The `Gemfile` uses the `github-pages` gem, which pins Jekyll and all plugins to exactly the versions GitHub runs, so a local preview matches the live site. A push usually goes live within a minute or two; build failures show up under the repo's **Actions** tab as a "pages build and deployment" run.
 
-Edit the `_config.yml` file either by checking out the repo or through the github web editor
-  - Fill in the `title`, `email`, `author`, and `description` tags.  The `description` will appear in the footer of each page, so typically I just list the course number
-  - Edit the `baseurl` field:
-    - If your website will appear at the root of a domain (e.g., orgname.github.io), set the `baseurl` to `/`
-    - If your site will appear in a folder (e.g., https://www2.seas.gwu.edu/~USERNAME/), set the `baseurl` to the path to the site (in this case `/~USERNAME`)
- - Other settings you can probably leave as is
- 
-If you edited the config file directly on github, github pages will automatically rebuild the site and you should now see a proper layout when you visit `ORGNAME.github.io`.  It may take a few minutes for the website to rebuild.
+Only [plugins whitelisted by GitHub Pages](https://pages.github.com/versions/) will work. If you ever need one that isn't on that list, the site has to move to a GitHub Actions workflow instead.
 
-## How to make edits to the site
+## Local preview
 
-The site is built using Jekyll (installation instructions below) which supports markdown and HTML formats. I generally use markdown files and add in HTML where necessary to do more complex formatting.
+One-time setup (macOS, Homebrew Ruby — the system Ruby at `/usr/bin/ruby` is too old):
 
-If you have the repository checked out to your computer, you can test the site locally by running: `./run.sh` in the repo root. This will start a webserver at `localhost:4000` where you can see the site (the link will be different if you adjusted the baseurl field).  As soon as you edit and save a file, the site will automatically rebuild.
+```bash
+brew install ruby                       # Ruby 3.x
+gem install bundler
+cd path/to/gwu-cs-db-s27.github.io
+bundle install
+```
 
-If you aren't using GitHub pages to automatically render the site, then you can run `JEKYLL_ENV=production bundle exec jekyll build --incremental` to create a local version of the site in `build/` which you can upload somewhere directly.
+If `ruby -v` still reports 2.6.x, Homebrew's Ruby isn't on your `PATH`. Add it:
 
-## How to install Jekyll
+```bash
+echo 'export PATH="/opt/homebrew/opt/ruby/bin:$PATH"' >> ~/.zshrc && source ~/.zshrc
+```
 
-I think all you need to is the following:
-  - Make sure Ruby is installed. It comes with OS X, but I'm not sure if you need to update the version.
-  - Run `gem install bundler jekyll`
-  
-Check [https://jekyllrb.com/](https://jekyllrb.com/) for more details.
+Then, to preview:
+
+```bash
+./run.sh
+```
+
+This serves the site at <http://localhost:4000> and rebuilds whenever you save a file. Note that `_config.yml` is the one exception — restart the server after editing it.
+
+To update to GitHub's latest published versions later: `bundle update github-pages`.
+
+## Editing the site
+
+Pages are markdown (or HTML) files with a YAML front matter block at the top:
+
+```
+---
+layout: page
+title: Syllabus
+permalink: /syllabus/
+---
+```
+
+- `index.md` is the homepage: staff, announcements, and the weekly schedule table.
+- Each lab and homework lives in its own folder (`labN/`, `hwN/`) with its slides and images; lecture slides are in `slides/`.
+- `examples/sample.md` is a syllabus template; `examples/slides.md` shows an image carousel. Both are excluded from the build.
+- `_config.yml` controls the site title, description, and which pages appear in the header nav (`header_pages`).
+- `assets/main.scss` holds custom styles layered on top of the [minima](https://github.com/jekyll/minima) theme.
+- `_layouts/` and `_includes/` override individual theme templates.
+
+Markdown inside a raw `<div>` needs `markdown="1"` on the div (or `markdown="0"` to disable it), which is enabled by the `parse_block_html` kramdown option. Because `hard_wrap` is on, every newline inside a paragraph becomes a `<br>`, so keep each paragraph on one line.

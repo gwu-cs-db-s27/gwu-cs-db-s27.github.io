@@ -1,24 +1,21 @@
-
-# gemfile from research methods web repo
 source "https://rubygems.org"
-# Hello! This is where you manage which Jekyll version is used to run.
-# When you want to use a different version, change it below, save the
-# file and run `bundle install`. Run Jekyll with `bundle exec`, like so:
+
+# This site is built by GitHub Pages' default (classic) build when you push.
+# The `github-pages` gem pins Jekyll and every plugin to the *exact* versions
+# GitHub uses on their servers, so `bundle exec jekyll serve` locally renders
+# the same thing you'll see at the live URL.
 #
-#     bundle exec jekyll serve
-#
-# This will help ensure the proper Jekyll version is running.
-# Happy Jekylling!
-# gem "jekyll", "3.6.3"
-# This is the default theme for new Jekyll sites. You may change this to anything you like.
-gem "minima", "~> 2.0"
-gem "webrick"
-# If you want to use GitHub Pages, remove the "gem "jekyll"" above and
-# uncomment the line below. To upgrade, run `bundle update github-pages`.
+# To pick up GitHub's newer versions later:  bundle update github-pages
 gem "github-pages", group: :jekyll_plugins
-# If you have any plugins, put them here!
-group :jekyll_plugins do
-   gem "jekyll-feed", "~> 0.6"
+
+# Ruby 3.x dropped webrick from the standard library, and Jekyll 3.x (which is
+# what GitHub Pages runs) still uses it for `jekyll serve`. Without this you get
+# "cannot load such file -- webrick".
+gem "webrick", "~> 1.8"
+
+# Windows / JRuby don't ship zoneinfo files or a native file watcher.
+platforms :mingw, :x64_mingw, :mswin, :jruby do
+  gem "tzinfo", ">= 1", "< 3"
+  gem "tzinfo-data"
+  gem "wdm", "~> 0.1"
 end
-# Windows does not include zoneinfo files, so bundle the tzinfo-data gem
-gem 'tzinfo-data', platforms: [:mingw, :mswin, :x64_mingw, :jruby]

@@ -4,18 +4,15 @@ title: Syllabus
 permalink: /syllabus/
 ---
 
-**Instructor:** [Prof. Gabe Parmer](https://faculty.cs.gwu.edu/gparmer/)
+**Instructor:** [Prof. Tim Wood](https://faculty.cs.gwu.edu/timwood/)
 
 **Time/Place:**
   * **Class meets Mondays 12:45-2pm, Wednesdays 12:45-3:25PM in SEH 1400**
 
-**Office Hours:**
-  * TBA
-
 **Course prerequisites:**
   * CSci 1311, 1112, and Co-requisite of CSci2113
 
-**Website:** [https://gwu-cs-db-s26.github.io/](https://gwu-cs-db-s26.github.io/)
+**Website:** [https://gwu-cs-db-s27.github.io/](https://gwu-cs-db-s27.github.io/)
 
 ## Course Description
 

@@ -1,0 +1,223 @@
+/*
+ * guide.css: shared styles for CSCI 2541 study guides.
+ * Master copy lives in .claude/skills/building-study-guides/; the site serves
+ * a copy at /assets/guides/guide.css. Edit the master, then re-copy.
+ *
+ * Web only. There are no print rules: guides are not designed for paper.
+ */
+:root {
+  --paper:#ffffff; --ink:#151515; --ink-2:#444a50; --ink-3:#6b7178;
+  --rule:#151515; --rule-2:#d3d8dd; --sunk:#f3f5f7;
+  --accent:#033c5a;      /* GW navy: interactive controls */
+  --accent-2:#0a8ad2;    /* GW blue: focus, links in controls */
+  --mark:#1f6b4a;        /* right */
+  --miss:#a8281e;        /* wrong */
+  --mark-bg:#e7f4ec; --miss-bg:#fbeceb; --hl:#fff4c2;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper:#15171a; --ink:#e9eaec; --ink-2:#b3b6ba; --ink-3:#8b9096;
+    --rule:#e9eaec; --rule-2:#3a3e44; --sunk:#1e2226;
+    --accent:#7cc3ea; --accent-2:#7cc3ea;
+    --mark:#6fc79c; --miss:#f08a80;
+    --mark-bg:#173326; --miss-bg:#3a1d1b; --hl:#4a4216;
+  }
+}
+:root[data-theme="dark"] {
+  --paper:#15171a; --ink:#e9eaec; --ink-2:#b3b6ba; --ink-3:#8b9096;
+  --rule:#e9eaec; --rule-2:#3a3e44; --sunk:#1e2226;
+  --accent:#7cc3ea; --accent-2:#7cc3ea;
+  --mark:#6fc79c; --miss:#f08a80;
+  --mark-bg:#173326; --miss-bg:#3a1d1b; --hl:#4a4216;
+}
+
+* { box-sizing:border-box; }
+html { scroll-padding-top:16px; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:Georgia, "Times New Roman", serif;
+  font-size:17px; line-height:1.55;
+}
+.wrap { max-width:44rem; margin:0 auto; padding:34px 20px 120px; }
+
+h1, h2, h3, summary, .docsub, .toc, figcaption, .ref, .foot,
+button, .fb, .ltr, .pnum, label {
+  font-family:"Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+h1 { font-size:24px; font-weight:700; margin:0; padding-bottom:6px; border-bottom:2px solid var(--rule); }
+.docsub { font-size:15px; color:var(--ink-2); margin:10px 0 0; }
+h2 { font-size:18px; font-weight:700; margin:0; padding-bottom:5px; border-bottom:1px solid var(--rule); }
+h2 .num { color:var(--ink-3); font-weight:400; margin-right:11px; }
+h3 {
+  font-size:12px; font-weight:700; letter-spacing:.07em; text-transform:uppercase;
+  color:var(--ink-3); margin:30px 0 10px;
+}
+p { margin:0 0 12px; }
+a { color:inherit; text-decoration:underline; text-underline-offset:2px; }
+a:hover { text-decoration-thickness:2px; }
+code, pre, .mono {
+  font-family:"SF Mono", Menlo, Consolas, monospace; font-size:.86em;
+}
+code { background:var(--sunk); padding:1px 4px; border-radius:3px; }
+pre { background:var(--sunk); padding:10px 12px; overflow-x:auto; border-radius:4px; line-height:1.4; }
+pre code { background:none; padding:0; font-size:1em; }
+
+/* Generated table of contents (guide.js fills nav.toc from section.q). */
+.toc { font-size:13.5px; color:var(--ink-3); margin:16px 0 0; display:flex; flex-wrap:wrap; gap:4px 14px; }
+.toc a { color:var(--ink-2); text-decoration:none; border-bottom:1px solid var(--rule-2); }
+.toc a:hover { color:var(--ink); border-color:var(--ink); }
+
+section.overview, section.q { margin-top:52px; }
+section.q:target h2 { color:var(--accent); }
+
+/* Inline pointer to the lecture slide that teaches a named concept. */
+.cite { font-family:"Helvetica Neue", Helvetica, Arial, sans-serif; font-size:.74em; color:var(--ink-3); white-space:nowrap; }
+.cite a { color:var(--ink-3); }
+.setup { font-size:16px; color:var(--ink-2); margin:14px 0; }
+.prompt { margin:14px 0 16px; }
+
+/* Numbered parts within one question. */
+ol.parts { list-style:none; padding:0; margin:14px 0 16px; }
+ol.parts li { display:flex; gap:11px; padding:6px 0; align-items:baseline; }
+.pnum { font-size:13px; font-weight:700; color:var(--ink-3); min-width:2.6ch; }
+.verdict .pnum { margin-right:8px; vertical-align:2px; }
+
+/* ---------------------------------------------------------- figures -- */
+figure { margin:0 0 24px; }
+figure svg { width:100%; height:auto; display:block; color:var(--ink); }
+figcaption { font-size:13px; color:var(--ink-3); margin-top:8px; line-height:1.5; }
+figcaption p { margin:0 0 7px; }
+figcaption p:last-child { margin-bottom:0; }
+.dg-box  { fill:none; stroke:currentColor; stroke-width:1.2; }
+.dg-fill { fill:var(--sunk); stroke:currentColor; stroke-width:1.2; }
+.dg-line { fill:none; stroke:currentColor; stroke-width:1.2; }
+.dg-dash { fill:none; stroke:var(--ink-3); stroke-width:1; stroke-dasharray:3 3; }
+.dg-t    { font-family:"Helvetica Neue", Helvetica, Arial, sans-serif; font-size:11px; fill:currentColor; }
+.dg-m    { font-family:"SF Mono", Menlo, Consolas, monospace; font-size:10.5px; fill:currentColor; }
+.dg-mut  { font-family:"Helvetica Neue", Helvetica, Arial, sans-serif; font-size:10.5px; fill:var(--ink-3); }
+.dg-u    { text-decoration:underline; }   /* primary-key attribute in an SVG */
+.mermaid { margin:0 0 8px; text-align:center; }
+
+/* ---------------------------------------------- relation instances -- */
+/* <table class="rel"><caption>student</caption> ... th.pk underlines a key. */
+.relwrap { overflow-x:auto; margin:0 0 16px; }
+table.rel { border-collapse:collapse; font-family:"SF Mono", Menlo, Consolas, monospace; font-size:13px; margin:0 0 4px; }
+table.rel caption {
+  caption-side:top; text-align:left; font-family:"Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size:12.5px; font-weight:700; color:var(--ink-2); padding-bottom:4px;
+}
+table.rel th, table.rel td { border:1px solid var(--rule-2); padding:3px 10px; text-align:left; white-space:nowrap; }
+table.rel th { background:var(--sunk); font-weight:700; }
+table.rel th.pk { text-decoration:underline; }
+table.rel td.num { text-align:right; }
+table.rel .null { color:var(--ink-3); font-style:italic; }
+table.rel tr.hl td, table.rel td.hl { background:var(--hl); }
+table.rel tr.gone td { text-decoration:line-through; color:var(--ink-3); }
+.side { display:flex; flex-wrap:wrap; gap:8px 28px; align-items:flex-start; }
+
+/* ------------------------------------------------ hints and answers -- */
+details { border-top:1px solid var(--rule-2); }
+details:last-of-type { border-bottom:1px solid var(--rule-2); }
+details.answer { border:1px solid var(--rule); margin-top:18px; }
+summary { cursor:pointer; padding:9px 2px; list-style:none; font-size:14px; font-weight:700; }
+details.answer > summary { padding:9px 12px; }
+summary::-webkit-details-marker { display:none; }
+summary::before { content:"+"; display:inline-block; width:1.3em; color:var(--ink-3); }
+details[open] > summary::before { content:"\2212"; }
+summary:focus-visible { outline:2px solid var(--accent-2); outline-offset:-2px; }
+.hint-body { padding:0 2px 12px 1.3em; font-size:16px; color:var(--ink-2); }
+.answer-body { padding:0 12px 14px; }
+.answer-body > *:last-child { margin-bottom:0; }
+.verdict { font-family:"SF Mono", Menlo, Consolas, monospace; font-size:19px; font-weight:700; color:var(--mark); margin:0 0 11px; }
+.answer-body .verdict + p { margin-top:-4px; }
+.miss { margin:0 0 10px; }
+.miss b { font-family:"SF Mono", Menlo, Consolas, monospace; color:var(--miss); }
+.aside { border-left:2px solid var(--rule-2); padding-left:12px; font-size:15.5px; color:var(--ink-2); margin:0 0 10px; }
+.ref { font-size:13px; color:var(--ink-3); border-top:1px solid var(--rule-2); margin-top:14px; padding-top:9px; }
+.ref a { color:var(--ink-2); }
+.foot { font-size:12px; color:var(--ink-3); margin-top:56px; padding-top:9px; border-top:1px solid var(--rule-2); }
+
+/* ------------------------------------------------- shared controls -- */
+button.gbtn {
+  font-size:13px; cursor:pointer; padding:4px 12px; border-radius:4px;
+  border:1px solid var(--accent); background:transparent; color:var(--accent);
+}
+button.gbtn.primary { background:var(--accent); color:var(--paper); }
+button.gbtn:hover { filter:brightness(1.12); }
+button.gbtn:focus-visible { outline:2px solid var(--accent-2); outline-offset:2px; }
+button.gbtn[disabled] { opacity:.4; cursor:default; }
+.fb { font-size:14px; padding:6px 10px; margin-top:6px; border-radius:4px; }
+.fb:empty { display:none; }
+.fb.ok  { color:var(--mark); background:var(--mark-bg); }
+.fb.bad { color:var(--miss); background:var(--miss-bg); }
+.fb.note { color:var(--ink-2); background:var(--sunk); }
+.live-label { font-family:"Helvetica Neue", Helvetica, Arial, sans-serif; font-size:12px; font-weight:700;
+  letter-spacing:.07em; text-transform:uppercase; color:var(--ink-3); margin:0 0 6px; }
+
+/* ------------------------------------------- live SQL / Python boxes -- */
+.sqlx, .pyx { margin:16px 0 20px; }
+.lx-editor {
+  width:100%; resize:vertical; display:block;
+  font-family:"SF Mono", Menlo, Consolas, monospace; font-size:14px; line-height:1.45;
+  padding:8px 10px; border:2px solid var(--accent); border-radius:5px;
+  background:var(--sunk); color:var(--ink); tab-size:2;
+}
+.lx-editor:focus { outline:none; background:var(--paper); }
+.lx-bar { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:6px 0; }
+.lx-kbd { font-family:"Helvetica Neue", Helvetica, Arial, sans-serif; font-size:12px; color:var(--ink-3); margin-left:auto; }
+.lx-out { max-height:22em; overflow:auto; }
+.lx-out table.rel { margin-top:4px; }
+.lx-count, .lx-msg { font-family:"Helvetica Neue", Helvetica, Arial, sans-serif; font-size:12.5px; color:var(--ink-3); margin-top:3px; }
+.lx-err, .lx-stdout {
+  font-family:"SF Mono", Menlo, Consolas, monospace; font-size:13px; white-space:pre-wrap;
+  padding:6px 10px; border-radius:4px; margin:4px 0 0;
+}
+.lx-err { color:var(--miss); background:var(--miss-bg); border-left:3px solid var(--miss); }
+.lx-stdout { background:var(--sunk); color:var(--ink); }
+.lx-tables { margin-top:6px; }
+
+/* ---------------------------------------- click-to-check choices -- */
+ol.choices { list-style:none; padding:0; margin:14px 0 16px; }
+ol.choices > li { padding:0; margin:0 0 6px; }
+ol.choices .opt {
+  display:flex; gap:11px; width:100%; text-align:left; align-items:baseline;
+  font:inherit; color:inherit; background:transparent; cursor:pointer;
+  border:1px solid var(--rule-2); border-radius:5px; padding:7px 10px;
+}
+ol.choices .opt:hover { background:var(--sunk); }
+ol.choices .opt:focus-visible { outline:2px solid var(--accent-2); outline-offset:1px; }
+ol.choices .ltr { font-size:13px; font-weight:700; color:var(--ink-3); min-width:1.6ch; }
+ol.choices li.right .opt { border-color:var(--mark); background:var(--mark-bg); }
+ol.choices li.wrong .opt { border-color:var(--miss); background:var(--miss-bg); }
+ol.choices .why { display:none; font-size:15.5px; color:var(--ink-2); padding:6px 10px 4px 2.6em; }
+ol.choices li.shown .why { display:block; }
+ol.choices li.shown .why::before { font-family:"Helvetica Neue", Helvetica, Arial, sans-serif; font-size:13px; font-weight:700; margin-right:6px; }
+ol.choices li.right.shown .why::before { content:"Right."; color:var(--mark); }
+ol.choices li.wrong.shown .why::before { content:"Not this one."; color:var(--miss); }
+ol.choices li.revealed:not(.key):not(.clicked) .why::before { content:"Wrong:"; color:var(--miss); }
+ol.choices li.revealed.key:not(.clicked) .why::before { content:"Answer:"; color:var(--mark); }
+
+/* --------------------------------------------------- fill-in check -- */
+.fill { display:flex; flex-wrap:wrap; gap:6px 8px; align-items:center; margin:10px 0 14px; }
+.fill label { font-size:14px; color:var(--ink-2); }
+.fill input {
+  font-family:"SF Mono", Menlo, Consolas, monospace; font-size:14px;
+  padding:4px 8px; border:1px solid var(--rule-2); border-radius:4px;
+  background:var(--paper); color:var(--ink); min-width:12ch;
+}
+.fill input:focus { outline:2px solid var(--accent-2); outline-offset:0; }
+.fill .fb { flex-basis:100%; margin-top:0; }
+
+/* ------------------------------------------------------- stepper -- */
+.stepper { margin:12px 0 20px; }
+.stepper .step.hidden { visibility:hidden; }
+.stepper tr.step.hidden, .stepper li.step.hidden, .stepper div.step.hidden, .stepper p.step.hidden { display:none; visibility:visible; }
+.stepper .step.now td, .stepper li.step.now, .stepper div.step.now { background:var(--hl); }
+.step-bar { display:flex; gap:6px; align-items:center; margin:6px 0; }
+.step-count { font-family:"Helvetica Neue", Helvetica, Arial, sans-serif; font-size:12.5px; color:var(--ink-3); margin-left:6px; }
+
+@media (max-width:620px) {
+  body { font-size:16px; }
+  .wrap { padding:22px 14px 90px; }
+  .lx-kbd { display:none; }
+}
